@@ -1,0 +1,30 @@
+services:
+  api: 
+    build: Dockerfile
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "get", "http://localhost:8000/health"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    networks:
+      - test_network
+  app:
+    build: 
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    ports:
+      - '8501:8501'
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  data: 
+networks:
+  test_network:
+    driver: bridge
