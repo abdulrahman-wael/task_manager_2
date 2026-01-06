@@ -4,8 +4,8 @@ import streamlit as st
 import requests
 
 load_dotenv()
-if getenv("DATABASE_URL") is None:
-    raise ValueError("DATABASE_URL env var cannot be None")
+if getenv("API_URL") is None:
+    raise ValueError("API_URL env var cannot be None")
 
 
 st.set_page_config("TASKME", page_icon="💯")

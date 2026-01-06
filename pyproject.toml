@@ -13,7 +13,7 @@ lint.ignore = [
 exclude = [
     ".venv",
     "__pycache__",
-    ".pytext_cache",
+    ".pytest_cache",
     ".ruff_cache",
     "database.db",
     "test.db"
